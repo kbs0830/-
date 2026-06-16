@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}团‧鐵道{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}团‧鐵道官方網站{% endblock %}">
+  <link rel="icon" type="image/jpeg" href="{{ static_url('images/logo.jpg') }}" sizes="any">
+  <link rel="apple-touch-icon" href="{{ static_url('images/logo.jpg') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&family=Shippori+Mincho+B1:wght@500;600;700;800&display=swap"
+        media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&family=Shippori+Mincho+B1:wght@500;600;700;800&display=swap"></noscript>
+
+  <!-- CSS Module Index — 依層級順序個別載入，避免 @import 序列化 waterfall -->
+  <link rel="stylesheet" href="{{ static_url('css/base/variables.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/base/reset.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/base/typography.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/layout/header-nav.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/layout/main-content.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/layout/footer.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/components/cards.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/components/loader.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/components/buttons.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/components/forms.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/components/timeline.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/components/org.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/components/widgets.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/features/hero.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/features/animations.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/features/admin.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/responsive/mobile.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/features/home-rebuild.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/features/home-rebuild-hero.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/features/home-rebuild-sections.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/features/announcements.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/features/route-map.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/features/rail-elements.css') }}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a href="#mainContent" class="skip-link">跳到主要內容</a>
+  <div class="grain"></div>
+  {% block content %}{% endblock %}
+  {% block scripts %}{% endblock %}
+</body>
+</html>

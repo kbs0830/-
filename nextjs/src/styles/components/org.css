@@ -1,0 +1,57 @@
+/* Organization/Group component styles */
+
+.org-caption {
+  margin: 0 0 10px;
+  color: var(--ink-soft);
+}
+
+.org-chart-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: var(--surface-elevated-grad);
+}
+
+.org-groups {
+  margin-top: 14px;
+}
+
+.org-groups h3 {
+  margin: 0 0 10px;
+  font-size: var(--text-lg);
+  color: var(--archive-blue);
+}
+
+.org-group-item {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  padding: 16px 18px;
+  background: var(--surface-grad);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.org-group-item:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.org-group-item + .org-group-item {
+  margin-top: 12px;
+}
+
+.org-group-item h4 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+
+.org-group-item p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.org-link-line {
+  margin-bottom: 6px !important;
+}

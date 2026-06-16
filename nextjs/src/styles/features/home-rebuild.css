@@ -1,0 +1,373 @@
+/* Homepage layout — 台鐵藍淺色系 base layout & card structure */
+
+body.home-rebuild {
+  background:
+    repeating-linear-gradient(0deg, transparent 0, transparent 79px, rgba(10, 80, 160, 0.018) 79px, rgba(10, 80, 160, 0.018) 80px),
+    repeating-linear-gradient(90deg, transparent 0, transparent 79px, rgba(10, 80, 160, 0.018) 79px, rgba(10, 80, 160, 0.018) 80px),
+    radial-gradient(ellipse at 8% -6%, rgba(21, 101, 192, 0.06) 0%, transparent 46%),
+    radial-gradient(ellipse at 94% 0%, rgba(0, 112, 189, 0.05) 0%, transparent 48%),
+    var(--bg-grad);
+}
+
+.home-rebuild .grain {
+  opacity: 0.02;
+}
+
+.home-rebuild .layout {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 44px 32px 120px;
+  display: grid;
+  gap: 26px;
+}
+
+/* ── Bento 版面：寬螢幕雙欄並排 ─────────────── */
+@media (min-width: 1024px) {
+  .home-rebuild .layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .home-rebuild .layout > .card {
+    grid-column: span 2;
+  }
+
+  .home-rebuild .layout > #orgSection,
+  .home-rebuild .layout > #historySection,
+  .home-rebuild .layout > #meaningSection,
+  .home-rebuild .layout > #qaSection {
+    grid-column: span 1;
+  }
+}
+
+/* ── Card ───────────────────────────────────── */
+.home-rebuild .card {
+  container-type: inline-size;
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 44px 48px;
+  background:
+    radial-gradient(420px circle at var(--spot-x, 50%) var(--spot-y, -30%), var(--accent-wash), transparent 60%),
+    var(--paper);
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  transform: translateY(22px);
+  animation: fadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: var(--card-delay, 0ms);
+  transition: box-shadow 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
+}
+
+.home-rebuild .card:hover {
+  border-color: var(--line-hover);
+  box-shadow: var(--shadow-lg), 0 0 0 1px var(--accent-wash);
+  transform: translateY(-6px);
+}
+
+.home-rebuild .layout > .card:nth-of-type(1)  { --card-delay: 0ms; }
+.home-rebuild .layout > .card:nth-of-type(2)  { --card-delay: 80ms; }
+.home-rebuild .layout > .card:nth-of-type(3)  { --card-delay: 150ms; }
+.home-rebuild .layout > .card:nth-of-type(4)  { --card-delay: 210ms; }
+.home-rebuild .layout > .card:nth-of-type(5)  { --card-delay: 270ms; }
+.home-rebuild .layout > .card:nth-of-type(6)  { --card-delay: 330ms; }
+.home-rebuild .layout > .card:nth-of-type(7)  { --card-delay: 390ms; }
+.home-rebuild .layout > .card:nth-of-type(8)  { --card-delay: 450ms; }
+
+/* Top gradient bar */
+.home-rebuild .card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent) 0%, rgba(10, 80, 160, 0.18) 65%, transparent 100%);
+  border-radius: 20px 20px 0 0;
+}
+
+.home-rebuild .card::after {
+  content: "";
+  position: absolute;
+  top: auto;
+  left: auto;
+  width: 0;
+  height: 0;
+  background: none;
+  opacity: 0;
+}
+
+/* ── Card Chapter Header ────────────────────── */
+.home-rebuild .card-chapter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.home-rebuild .cc-platform {
+  font-family: 'Courier New', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.28em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid rgba(10, 80, 160, 0.2);
+  border-radius: 999px;
+  padding: 3px 10px;
+  text-transform: uppercase;
+}
+
+.home-rebuild .cc-code {
+  font-family: 'Courier New', monospace;
+  font-size: 0.56rem;
+  letter-spacing: 0.24em;
+  color: var(--ink-soft);
+  opacity: 0.55;
+  text-transform: uppercase;
+}
+
+.home-rebuild .card-chapter--light .cc-platform {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: var(--paper);
+}
+
+.home-rebuild .card-chapter--light .cc-code {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ── Card heading ───────────────────────────── */
+.home-rebuild .card h2 {
+  margin: 0 0 24px;
+  padding: 0 0 16px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-family: var(--font-mincho);
+  font-size: clamp(1.7rem, 3vw, 2.6rem);
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.home-rebuild .card h2::after {
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+
+.home-rebuild .intro-rebuild {
+  background:
+    radial-gradient(460px circle at var(--spot-x, 50%) var(--spot-y, -30%), rgba(10, 80, 160, 0.07), transparent 60%),
+    var(--paper);
+}
+
+/* ── Hero Axis Badges ───────────────────────── */
+.home-rebuild .hero-axis-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.home-rebuild .axis-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px 7px 10px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-size: 0.82rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.06em;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: default;
+}
+
+.home-rebuild .axis-char {
+  font-family: var(--font-mincho);
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.home-rebuild .axis-label {
+  font-family: var(--font-sans-tc);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+}
+
+.home-rebuild .axis-tuan {
+  background: linear-gradient(135deg, rgba(200, 136, 42, 0.14), rgba(200, 136, 42, 0.06));
+  border-color: rgba(200, 136, 42, 0.35);
+  color: #a36818;
+}
+
+.home-rebuild .axis-rail {
+  background: linear-gradient(135deg, rgba(0, 112, 189, 0.14), rgba(0, 112, 189, 0.06));
+  border-color: rgba(0, 112, 189, 0.35);
+  color: var(--tra-blue);
+}
+
+.home-rebuild .axis-transit {
+  background: linear-gradient(135deg, rgba(0, 134, 89, 0.14), rgba(0, 134, 89, 0.06));
+  border-color: rgba(0, 134, 89, 0.35);
+  color: var(--mrt-green);
+}
+
+.home-rebuild .axis-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(16, 38, 63, 0.1);
+}
+
+/* ── Manifesto Stat Grid ────────────────────── */
+.home-rebuild .manifesto-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.home-rebuild .manifesto-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-elevated);
+  text-align: center;
+}
+
+.home-rebuild .ms-value {
+  font-family: var(--font-mincho);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+}
+
+.home-rebuild .ms-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+  text-transform: uppercase;
+}
+
+/* ── Responsive ─────────────────────────────── */
+@media (max-width: 768px) {
+  .home-rebuild .layout {
+    padding: 28px 16px 56px;
+    gap: 18px;
+  }
+
+  .home-rebuild .card {
+    padding: 28px 22px;
+    border-radius: 16px;
+  }
+
+  .home-rebuild .card h2 {
+    margin-bottom: 16px;
+    font-size: 1.24rem;
+  }
+
+  .home-rebuild .card p,
+  .home-rebuild .card li {
+    font-size: 1rem;
+    line-height: 1.9;
+  }
+
+  .home-rebuild .manifesto-stat-grid {
+    gap: 8px;
+  }
+
+  .home-rebuild .hero-axis-badges {
+    gap: 6px;
+  }
+
+  .home-rebuild .axis-badge {
+    padding: 6px 11px 6px 8px;
+    font-size: 0.77rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-rebuild .card {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+
+  .home-rebuild .card:hover {
+    transform: none;
+  }
+}
+
+/* ── Keyframes ──────────────────────────────── */
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes railSweep {
+  0%   { transform: translateX(-15%); opacity: 0.15; }
+  50%  { opacity: 0.6; }
+  100% { transform: translateX(15%);  opacity: 0.15; }
+}
+
+/* ── 滾動進場 ────────────────────────────────── */
+.reveal-ready .reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal-ready .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── 子卡片 hover 微互動 ──────────────────── */
+.home-rebuild .pillar-item,
+.home-rebuild .principle-item,
+.home-rebuild .keyword-item {
+  transition: transform var(--transition-fast) ease,
+    border-color var(--transition-fast) ease,
+    box-shadow var(--transition-fast) ease,
+    background var(--transition-fast) ease;
+}
+
+.home-rebuild .pillar-item:hover,
+.home-rebuild .principle-item:hover,
+.home-rebuild .keyword-item:hover {
+  transform: translateY(-3px);
+  border-color: var(--line-hover);
+  box-shadow: 0 8px 24px rgba(16, 38, 63, 0.1);
+}
+
+.home-rebuild .card[data-platform]:hover::after {
+  background: rgba(10, 80, 160, 0.1);
+  border-color: rgba(10, 80, 160, 0.4);
+  box-shadow: 0 0 14px rgba(10, 80, 160, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (min-width: 1440px) {
+  .home-rebuild .layout {
+    max-width: 1240px;
+  }
+
+  .home-rebuild .site-footer {
+    max-width: 1200px;
+  }
+}

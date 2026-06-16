@@ -1,0 +1,38 @@
+/* Layer 1 – 變數 */
+@import "../styles/base/variables.css";
+
+/* Layer 2 – Reset */
+@import "../styles/base/reset.css";
+
+/* Layer 3 – 字排 */
+@import "../styles/base/typography.css";
+
+/* Layer 4 – 版型 */
+@import "../styles/layout/header-nav.css";
+@import "../styles/layout/main-content.css";
+@import "../styles/layout/footer.css";
+
+/* Layer 5 – 元件 */
+@import "../styles/components/loader.css";
+@import "../styles/components/cards.css";
+@import "../styles/components/buttons.css";
+@import "../styles/components/forms.css";
+@import "../styles/components/org.css";
+@import "../styles/components/timeline.css";
+@import "../styles/components/widgets.css";
+
+/* Layer 6 – 功能 */
+@import "../styles/features/home-rebuild.css";
+@import "../styles/features/home-rebuild-hero.css";
+@import "../styles/features/home-rebuild-sections.css";
+@import "../styles/features/hero.css";
+@import "../styles/features/animations.css";
+@import "../styles/features/admin.css";
+@import "../styles/features/announcements.css";
+@import "../styles/features/route-map.css";
+
+/* Layer 7 – 鐵道元素（最後載入，刻意覆蓋） */
+@import "../styles/features/rail-elements.css";
+
+/* Layer 8 – 響應式 */
+@import "../styles/responsive/mobile.css";

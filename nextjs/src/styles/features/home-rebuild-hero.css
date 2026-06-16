@@ -1,0 +1,607 @@
+/* Homepage rebuild: Hero section & manifesto */
+
+.home-rebuild .rail-hero {
+  position: relative;
+  display: grid;
+  gap: 26px;
+  /* Full-bleed: 延伸到 card 邊緣，消除雙層 card 視覺 */
+  margin: -44px -48px 32px;
+  padding: 40px 48px 36px;
+  border: none;
+  border-radius: 20px 20px 0 0;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(21, 101, 192, 0.12), transparent 52%),
+    radial-gradient(ellipse at 0% 100%, rgba(0, 112, 189, 0.07), transparent 46%),
+    var(--surface-elevated-grad);
+  overflow: hidden;
+  box-shadow: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.home-rebuild .rail-hero::before {
+  content: "";
+  position: absolute;
+  inset: 10px 10px auto 10px;
+  height: 1px;
+  border: none;
+  border-top: 1px solid rgba(10, 80, 160, 0.07);
+  pointer-events: none;
+}
+
+.home-rebuild .rail-hero::after {
+  content: "";
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: 20px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line-hover), transparent);
+  opacity: 0.6;
+  animation: railSweep 8s ease-in-out infinite;
+}
+
+.home-rebuild .rail-hero > .hero-stamp,
+.home-rebuild .hero-main > *,
+.home-rebuild .hero-side {
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  transform: translateY(14px);
+  animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.home-rebuild .hero-stamp { animation-delay: 0.05s; }
+.home-rebuild .hero-main > *:nth-child(1) { animation-delay: 0.13s; }
+.home-rebuild .hero-main > *:nth-child(2) { animation-delay: 0.20s; }
+.home-rebuild .hero-main > *:nth-child(3) { animation-delay: 0.27s; }
+.home-rebuild .hero-main > *:nth-child(4) { animation-delay: 0.34s; }
+.home-rebuild .hero-side { animation-delay: 0.42s; }
+
+/* ── Hero split layout ──────────────────────── */
+.home-rebuild .hero-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.home-rebuild .hero-main {
+  display: grid;
+  gap: 20px;
+  align-content: center;
+}
+
+.home-rebuild .hero-side {
+  display: flex;
+  align-items: stretch;
+}
+
+.home-rebuild .hero-side .station-board {
+  width: 100%;
+}
+
+/* ── Stamp ──────────────────────────────────── */
+.home-rebuild .hero-stamp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 0.73rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.home-rebuild .stamp-type {
+  font-family: 'Courier New', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  color: rgba(10, 80, 160, 0.55);
+  text-transform: uppercase;
+}
+
+.home-rebuild .stamp-label {
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 4px 14px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.12em;
+}
+
+/* ── Identity ───────────────────────────────── */
+.home-rebuild .intro-head {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.home-rebuild .intro-logo {
+  width: 108px;
+  height: 108px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  object-fit: cover;
+  background: var(--paper-elevated);
+  box-shadow:
+    var(--shadow-md),
+    0 0 0 4px rgba(10, 80, 160, 0.08);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+.home-rebuild .intro-logo:hover {
+  box-shadow:
+    var(--shadow-lg),
+    0 0 0 6px rgba(10, 80, 160, 0.14);
+  transform: translateY(-4px) scale(1.03);
+}
+
+.home-rebuild .intro-title {
+  margin: 0;
+  font-family: var(--font-mincho);
+  font-size: clamp(3.8rem, 7.5vw, 9rem);
+  letter-spacing: 0.1em;
+  line-height: 1.0;
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--accent);
+}
+
+.home-rebuild .intro-subtitle {
+  margin: 10px 0 0;
+  font-family: var(--font-display);
+  color: var(--archive-blue);
+  letter-spacing: 0.22em;
+  font-size: 0.98rem;
+  text-transform: uppercase;
+}
+
+.home-rebuild .hero-station-code {
+  margin: 6px 0 0;
+  font-family: 'Courier New', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.34em;
+  color: rgba(10, 80, 160, 0.5);
+  text-transform: uppercase;
+}
+
+/* ── Tagline & Actions ──────────────────────── */
+.home-rebuild .hero-tagline {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.06em;
+  font-family: var(--font-mincho);
+  border-left: 3px solid var(--accent);
+  padding-left: 14px;
+}
+
+.home-rebuild .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.home-rebuild .hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--tap-min);
+  padding: 16px 42px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: var(--accent-grad);
+  color: var(--paper);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.06em;
+  font-family: var(--font-sans-tc);
+  font-size: 1rem;
+  text-decoration: none;
+  box-shadow: 0 6px 18px var(--line-hover);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.home-rebuild .hero-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(10, 80, 160, 0.34);
+  text-decoration: none;
+  opacity: 1;
+}
+
+.home-rebuild .hero-btn.ghost {
+  border-color: var(--line);
+  background: var(--paper);
+  color: var(--accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.home-rebuild .hero-btn.ghost:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--line-active);
+  background: var(--accent-soft);
+}
+
+/* ── Manifesto ──────────────────────────────── */
+.home-rebuild .manifesto {
+  display: grid;
+  gap: 28px;
+}
+
+.home-rebuild .manifesto-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.home-rebuild .manifesto-main {
+  display: grid;
+  gap: 22px;
+}
+
+.home-rebuild .manifesto-aside {
+  position: sticky;
+  top: 90px;
+  display: grid;
+  gap: 16px;
+}
+
+/* ── Station Sign ───────────────────────────── */
+.home-rebuild .station-sign {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 20px 32px;
+  border: 1px solid var(--accent-strong);
+  border-radius: 14px;
+  background: var(--accent);
+  position: relative;
+  overflow: hidden;
+}
+
+.home-rebuild .station-sign::before,
+.home-rebuild .station-sign::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3);
+}
+
+.home-rebuild .station-sign::before { left: 14px; }
+.home-rebuild .station-sign::after  { right: 14px; }
+
+.home-rebuild .station-sign h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  text-align: center;
+  font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+  letter-spacing: 0.2em;
+  font-family: var(--font-mincho);
+  font-weight: 700;
+  color: var(--paper);
+}
+
+.home-rebuild .station-sign h2::after {
+  display: none;
+}
+
+/* ── Mission content ────────────────────────── */
+.home-rebuild .mission-content {
+  max-width: 66ch;
+}
+
+.home-rebuild .mission-content p {
+  margin: 0 0 14px;
+  line-height: 1.86;
+  color: var(--ink-soft);
+}
+
+.home-rebuild .intro-copy {
+  display: grid;
+  gap: 8px;
+}
+
+.home-rebuild .intro-welcome {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.14rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.08em;
+  font-family: var(--font-mincho);
+}
+
+.home-rebuild .intro-kicker {
+  margin: 0;
+  color: var(--archive-blue);
+  font-size: 0.88rem;
+  letter-spacing: 0.18em;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+}
+
+.home-rebuild .mission-lead {
+  margin: 4px 0 0;
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+  line-height: 1.9;
+}
+
+/* ── Mission quote ──────────────────────────── */
+.home-rebuild .mission-quote {
+  display: grid;
+  gap: 10px;
+  padding: 22px 24px 22px 28px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 2px 16px 16px 2px;
+  background: var(--paper-elevated);
+  box-shadow: var(--shadow-sm);
+}
+
+.home-rebuild .mission-quote-text {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-mincho);
+  font-size: clamp(1.0rem, 1.6vw, 1.25rem);
+  line-height: 2.0;
+}
+
+.home-rebuild .mission-quote-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.77rem;
+  letter-spacing: 0.14em;
+  font-family: var(--font-display);
+  color: var(--ink-soft);
+  text-transform: uppercase;
+}
+
+/* ── Flip board rows ────────────────────────── */
+.home-rebuild .flip-board-rows {
+  display: grid;
+  gap: 10px;
+  perspective: 800px;
+}
+
+.home-rebuild .flip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--solari-bg-2), var(--solari-bg-3));
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  position: relative;
+  overflow: hidden;
+}
+
+.home-rebuild .flip-row::before {
+  content: "";
+  position: absolute;
+  left: -120%;
+  top: 50%;
+  width: 120%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.3);
+  opacity: 0;
+  transform: translateY(-50%);
+}
+
+.home-rebuild .flip-row::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.3);
+  opacity: 0;
+}
+
+.home-rebuild .flip-row.is-flipping {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 20px rgba(240, 168, 48, 0.18);
+}
+
+.home-rebuild .flip-row.is-flipping::before { animation: flipSweep 0.5s linear; }
+.home-rebuild .flip-row.is-flipping::after  { animation: flipTick 0.5s steps(2, end); }
+
+.home-rebuild .flip-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.home-rebuild .flip-label {
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.home-rebuild .flip-value {
+  position: relative;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.08em;
+  color: var(--solari-cream);
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  display: inline-block;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.home-rebuild .flip-row.is-flipping .flip-value {
+  animation: mechanicalFlip 0.5s steps(2, end);
+  transform-origin: center 55%;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+}
+
+.home-rebuild .flip-value::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 50%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-50%);
+}
+
+/* ── Ticket card ────────────────────────────── */
+.home-rebuild .ticket-card {
+  position: relative;
+  max-width: 100%;
+  margin: 0;
+  padding: 24px 28px 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper-elevated);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+/* ── Responsive ─────────────────────────────── */
+@media (max-width: 1024px) {
+  .home-rebuild .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-rebuild .manifesto-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-rebuild .manifesto-aside {
+    position: static;
+    top: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .home-rebuild .rail-hero {
+    margin: -28px -22px 24px;
+    padding: 26px 22px 28px;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .home-rebuild .intro-head {
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .home-rebuild .intro-logo {
+    width: 78px;
+    height: 78px;
+    border-radius: 16px;
+  }
+
+  .home-rebuild .intro-title {
+    font-size: clamp(2.6rem, 9vw, 3.6rem);
+  }
+
+  .home-rebuild .intro-subtitle {
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+  }
+
+  .home-rebuild .hero-tagline {
+    font-size: 1.04rem;
+    line-height: 1.6;
+  }
+
+  .home-rebuild .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .home-rebuild .station-sign {
+    padding: 14px 18px;
+  }
+
+  .home-rebuild .mission-content p {
+    font-size: 0.98rem;
+  }
+
+  .home-rebuild .mission-quote {
+    padding: 16px 18px 16px 22px;
+  }
+
+  .home-rebuild .mission-quote-text {
+    font-size: 1.02rem;
+  }
+
+  .home-rebuild .mission-quote-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    letter-spacing: 0.1em;
+  }
+
+  .home-rebuild .flip-board-rows {
+    gap: 8px;
+  }
+
+  .home-rebuild .flip-row {
+    gap: 6px 8px;
+    padding: 9px 12px;
+  }
+
+  .home-rebuild .flip-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+  }
+
+  .home-rebuild .flip-value {
+    font-size: 0.86rem;
+    letter-spacing: 0.05em;
+  }
+
+  .home-rebuild .flip-pair[data-key="via"],
+  .home-rebuild .flip-pair[data-key="type"] {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-rebuild .rail-hero > .hero-stamp,
+  .home-rebuild .hero-main > *,
+  .home-rebuild .hero-side {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .home-rebuild .rail-hero::after {
+    animation: none;
+  }
+
+  .home-rebuild .flip-row.is-flipping .flip-value,
+  .home-rebuild .flip-row.is-flipping::before,
+  .home-rebuild .flip-row.is-flipping::after {
+    animation: none;
+  }
+}

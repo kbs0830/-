@@ -1,0 +1,248 @@
+/* Homepage sections: Mission pillars, support links, footer — 台鐵藍淺色系 */
+
+/* ── Mission pillars wrapper ────────────────── */
+.home-rebuild .mission-pillars {
+  display: grid;
+  gap: 12px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper-elevated);
+  box-shadow: var(--shadow-sm);
+  height: 100%;
+  align-content: stretch;
+  grid-auto-rows: 1fr;
+}
+
+.home-rebuild .pillar-title {
+  margin: 0 0 4px;
+  font-size: 0.84rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+}
+
+.home-rebuild .mission-pillars::before {
+  content: none;
+}
+
+/* ── Pillar items ───────────────────────────── */
+.home-rebuild .pillar-item {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  height: 100%;
+}
+
+.home-rebuild .pillar-badge {
+  width: 54px;
+  height: 54px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-family: var(--font-serif-tc);
+  font-size: 1.4rem;
+  font-weight: var(--font-weight-bold);
+  background: var(--accent-soft);
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+}
+
+.home-rebuild .pillar-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-md);
+}
+
+/* ── Color-coded badges per character（团=琥珀 鐵=台鐵藍 道=捷運綠）── */
+.home-rebuild .mission-pillars .pillar-item:nth-of-type(1) .pillar-badge {
+  background: linear-gradient(135deg, rgba(200, 136, 42, 0.18), rgba(200, 136, 42, 0.08));
+  border-color: rgba(200, 136, 42, 0.4);
+  color: #b5731f;
+}
+.home-rebuild .mission-pillars .pillar-item:nth-of-type(1):hover {
+  border-color: rgba(200, 136, 42, 0.3);
+}
+
+.home-rebuild .mission-pillars .pillar-item:nth-of-type(2) .pillar-badge {
+  background: linear-gradient(135deg, rgba(0, 112, 189, 0.18), rgba(0, 112, 189, 0.08));
+  border-color: rgba(0, 112, 189, 0.4);
+  color: var(--tra-blue);
+}
+.home-rebuild .mission-pillars .pillar-item:nth-of-type(2):hover {
+  border-color: rgba(0, 112, 189, 0.3);
+}
+
+.home-rebuild .mission-pillars .pillar-item:nth-of-type(3) .pillar-badge {
+  background: linear-gradient(135deg, rgba(0, 134, 89, 0.18), rgba(0, 134, 89, 0.08));
+  border-color: rgba(0, 134, 89, 0.4);
+  color: var(--mrt-green);
+}
+.home-rebuild .mission-pillars .pillar-item:nth-of-type(3):hover {
+  border-color: rgba(0, 134, 89, 0.3);
+}
+
+.home-rebuild .pillar-item p {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.82;
+  text-align: justify;
+  text-justify: inter-ideograph;
+  font-size: 0.97rem;
+}
+
+/* ── Support links ──────────────────────────── */
+.home-rebuild .support-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: var(--tap-min);
+  padding: 12px 0;
+  gap: 12px;
+}
+
+.home-rebuild .support-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-min);
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  text-decoration: none;
+  font-weight: var(--font-weight-bold);
+  font-size: 0.96rem;
+  letter-spacing: 0.04em;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.home-rebuild .support-links .fb-link {
+  border-color: transparent;
+  color: var(--paper);
+  background: var(--accent-grad);
+  box-shadow: 0 4px 16px rgba(10, 80, 160, 0.26);
+}
+
+.home-rebuild .support-links .fb-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(10, 80, 160, 0.34);
+}
+
+.home-rebuild .support-links .ghost-link {
+  color: var(--accent);
+  background: var(--paper);
+  border-color: var(--line);
+}
+
+.home-rebuild .support-links .ghost-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-active);
+  background: var(--accent-soft);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ── Tiny note widget ───────────────────────── */
+.home-rebuild .tiny-note-widget {
+  margin-top: 12px;
+  border: 1px dashed var(--line-active);
+  border-radius: 12px;
+  padding: 16px 20px;
+  background:
+    linear-gradient(135deg, rgba(10, 80, 160, 0.05), transparent 70%),
+    var(--paper-elevated);
+}
+
+.home-rebuild .tiny-note-title {
+  margin: 0 0 6px;
+  color: var(--archive-blue);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* ── Footer reset（覆蓋 mobile.css / main-content.css 殘留舊樣式）── */
+.home-rebuild .site-footer p {
+  border: none;
+  background: none;
+  border-radius: 0;
+  padding: 0;
+  width: auto;
+  min-width: 0;
+  text-align: left;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.home-rebuild .live-clock {
+  margin: 0;
+  display: inline-block;
+  width: auto;
+  min-width: 0;
+  text-align: left;
+}
+
+/* ── Back to Top ────────────────────────────── */
+.home-rebuild .back-to-top {
+  border: 1px solid var(--line);
+  color: var(--accent);
+  background: var(--paper);
+  box-shadow: var(--shadow-md);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  font-family: var(--font-sans-tc);
+  font-size: 0.84rem;
+  letter-spacing: 0.06em;
+}
+
+.home-rebuild .back-to-top:hover {
+  transform: translateY(-3px);
+  color: var(--accent-strong);
+  border-color: rgba(10, 80, 160, 0.4);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ── Responsive ─────────────────────────────── */
+@media (max-width: 1024px) {
+  .home-rebuild .mission-pillars {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .home-rebuild .mission-pillars {
+    gap: 10px;
+    padding: 16px;
+  }
+
+  .home-rebuild .pillar-item {
+    padding: 14px 16px;
+    gap: 12px;
+  }
+
+  .home-rebuild .support-links {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .home-rebuild .support-links a {
+    justify-content: center;
+  }
+
+  .home-rebuild .mobile-compact-note {
+    display: block;
+    color: var(--ink-soft);
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+}
